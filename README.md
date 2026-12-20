@@ -1,6 +1,14 @@
+<div align="center">
+
 # To-Do Application
 
-A full-stack task management application built with the MERN stack. The project connects a React interface to an Express API and MongoDB persistence for managing tasks.
+**A full-stack task manager built around clear, reliable workflows.**
+
+<img src="https://img.shields.io/badge/MERN-111827?style=flat-square&labelColor=1f2937" alt="MERN"/> <img src="https://img.shields.io/badge/React-111827?style=flat-square&labelColor=1f2937" alt="React"/> <img src="https://img.shields.io/badge/Express-111827?style=flat-square&labelColor=1f2937" alt="Express"/> <img src="https://img.shields.io/badge/MongoDB-111827?style=flat-square&labelColor=1f2937" alt="MongoDB"/>
+
+</div>
+
+---
 
 ## Features
 
@@ -101,3 +109,4 @@ Keep database credentials in local environment files. Do not commit real secrets
 ---
 
 Built by Shreesh Pandey.
+
