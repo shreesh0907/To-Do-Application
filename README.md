@@ -1,83 +1,81 @@
-# TO DO STORAGE APPLICATION
-### Project Overview:
-A full-stack To-Do List application built using the MERN stack.
-The application allows users to create, view, update, search, and delete tasks while maintaining synchronization between the React frontend and MongoDB database through REST APIs.
+# To-Do Application
 
-### Project Objectives:
-## Backend Objectives --
-    API Decision and Design Thinking
-    Build RESTful APIs using Node.js and Express.js
-    Connect the application to MongoDB
-    Implement CRUD operations
-    Organize backend using Models & Controllers 
-    Handle errors and validation
-    Test the APIs
+A full-stack task management application built with the MERN stack. The project connects a React interface to an Express API and MongoDB persistence for managing tasks.
 
-## Frontend Objectives --
-    Integrate React frontend with backend APIs
-    Display tasks dynamically
-    Perform Create, Read, Update and Delete operations (CRUD Operations)
-    Update task status
-    Handle loading and error states
-    Build a responsive user interface
+## Features
 
-### Project Features -- 
-    Create Task
-    View Tasks
-    Update Task
-    Delete Task
+- Create and view tasks
+- Update task details and completion status
+- Delete tasks
+- Separate frontend and backend applications
 
-### Tech Stack --
-## Frontend -- 
-    ReactJS
-    Tailwind CSS
-    React Router
-## Backend
-    Node.js
-    Express.js
-## Database
-    Mongoose
-    MongoDB
-## Deployment
-    Netlify
+## Tech stack
 
-### Environment Variables
-Create a .env file inside the backend directory:
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, React Router, Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+
+## Project structure
+
+```text
+To-Do-Application/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   └── index.js
+└── frontend/
+    └── src/
+        ├── components/
+        ├── contexts/
+        └── App.jsx
+```
+
+## Getting started
+
+### Backend
+
+Create `backend/.env`:
+
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
 ```
 
-### API Endpoints -- 
-    Adding the Task                         >> [POST /todos]
-    Get All Tasks                           >> [GET /todos]
-    Update tasks                            >> [PATCH /todos/:id]
-    Marking a task as completed/incomplete  >> [PATCH /todos/:id]
-    Deleting a task                         >> [DELETE /todos/:id]
+Then:
 
-## Commands --
-    npm init -y
-    npm i express
-    npm i nodemon
-    npm i dotenv
-    npm i mongoose
-    npm i mongodb
-    npm i cors
-    npm i react-router-dom
->> Running the Application: Development Mode: npm run dev
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-## Challenges Faced
--- Backend:
-    -- Designing the REST APIs
-    -- MongoDB Integration
-    -- Project Structure
--- Frontend:
-    -- Transitioning from Local Storage to MongoDB: The original application stored todos in browser local storage using React state and localStorage.
-    -- MongoDB _id vs Frontend id
-    -- API Communication Issues: I verified backend routes, restarted the server, configured proxy settings correctly, and tested endpoints independently before reconnecting them to the frontend.
+### Frontend
 
+In a second terminal:
 
-    
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-    
+Open the Vite development URL printed in the terminal. Configure the frontend API base URL/proxy to match the backend port used locally.
+
+## Development scripts
+
+- Backend: `npm run dev`
+- Frontend: `npm run dev`
+- Frontend production build: `npm run build`
+- Frontend lint: `npm run lint`
+
+## Configuration
+
+Keep database credentials and other private configuration in local environment files. Do not commit real secrets.
+
+---
+
+Built by Shreesh Pandey.
