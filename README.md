@@ -7,6 +7,7 @@ A full-stack task management application built with the MERN stack. The project 
 - Create and view tasks
 - Update task details and completion status
 - Delete tasks
+- Clear loading, empty, validation, and API error states
 - Separate frontend and backend applications
 
 ## Tech stack
@@ -26,7 +27,9 @@ To-Do-Application/
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
-│   └── index.js
+│   ├── tests/
+│   ├── index.js
+│   └── package-lock.json
 └── frontend/
     └── src/
         ├── components/
@@ -36,45 +39,64 @@ To-Do-Application/
 
 ## Getting started
 
+Requirements: Node.js 22 (or a recent Node.js release with built-in `--watch` support), npm, and MongoDB.
+
 ### Backend
 
-Create `backend/.env`:
+Copy `backend/.env.example` to `backend/.env` and set your MongoDB connection string:
 
 ```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
+PORT=2108
+MONGO_URI=mongodb://127.0.0.1:27017/todo
 ```
 
-Then:
+Then install the locked dependencies and start the API:
 
 ```bash
 cd backend
-npm install
+npm ci
 npm run dev
 ```
 
+The API listens on `http://localhost:2108` by default. The server waits for MongoDB to connect before it begins accepting requests.
+
 ### Frontend
+
+Copy `frontend/.env.example` to `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:2108
+```
 
 In a second terminal:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open the Vite development URL printed in the terminal. Configure the frontend API base URL/proxy to match the backend port used locally.
+Open the Vite development URL printed in the terminal. The frontend calls the backend using `VITE_API_URL`; update it if your API is hosted elsewhere.
 
-## Development scripts
+## API overview
 
-- Backend: `npm run dev`
-- Frontend: `npm run dev`
-- Frontend production build: `npm run build`
-- Frontend lint: `npm run lint`
+All routes are mounted under `/api/todos`.
 
-## Configuration
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/api/todos` | List tasks |
+| POST | `/api/todos` | Create a task |
+| PATCH | `/api/todos/:id` | Update title, description, or completion |
+| DELETE | `/api/todos/:id` | Delete a task |
 
-Keep database credentials and other private configuration in local environment files. Do not commit real secrets.
+## Development checks
+
+- Backend syntax: checked in GitHub Actions.
+- Backend tests: `cd backend && npm test`.
+- Frontend lint: `cd frontend && npm run lint`.
+- Frontend production build: `cd frontend && npm run build`.
+
+Keep database credentials in local environment files. Do not commit real secrets.
 
 ---
 

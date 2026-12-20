@@ -1,11 +1,12 @@
-// The global file to connect the database to MongoDB with the help of the Mongo URI
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-function connectDB() {
-    const DB_URL = process.env.MONGO_URI;
-    mongoose.connect(DB_URL)
-        .then(() => console.log('Connected to MongoDB'))
-        .catch((err) => console.error('Connection error:', err));
+async function connectDB() {
+  const databaseUrl = process.env.MONGO_URI;
+  if (typeof databaseUrl !== "string" || !databaseUrl.trim()) {
+    throw new Error("MONGO_URI must be configured before starting the API");
+  }
+
+  return mongoose.connect(databaseUrl);
 }
-    
+
 module.exports = connectDB;

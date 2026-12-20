@@ -1,31 +1,38 @@
-//Importing our packages
-const express = require('express')
-const dotenv = require('dotenv')
-const todoRoutes = require('./routes/todoRoutes')
-const connectDB = require('./config/globaldatabaseconnection')
-const cors = require('cors')
+const express = require("express");
+const dotenv = require("dotenv");
+dotenv.config();
 
-//Creating the Express app and using CORS
-const app = express()
-app.use(cors())
-//Using the Express App and configuring the dotenv
-app.use(express.json())
-dotenv.config()
+const todoRoutes = require("./routes/todoRoutes");
+const connectDB = require("./config/globaldatabaseconnection");
+const cors = require("cors");
 
-//Calling the Database
-connectDB()
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-//MiddleWare
 app.use((req, res, next) => {
-    console.log(req.path, req.method)
-    next()
-})
+  console.log(req.path, req.method);
+  next();
+});
 
-//Routes
-app.use('/api/todos/', todoRoutes)
+app.use("/api/todos", todoRoutes);
 
-//Express Listening on the Port
-const port = process.env.PORT || 2108;
-app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
-})
+const port = Number(process.env.PORT) || 2108;
+
+async function startServer() {
+  try {
+    await connectDB();
+    app.listen(port, () => {
+      console.log(`Server is running on http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error("Unable to start the API:", error.message);
+    process.exitCode = 1;
+  }
+}
+
+if (require.main === module) {
+  void startServer();
+}
+
+module.exports = app;
