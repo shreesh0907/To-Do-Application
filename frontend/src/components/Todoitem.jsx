@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTodo } from "../contexts/TodoContext";
 
 function Todoitem({ todo }) {
@@ -8,10 +8,7 @@ function Todoitem({ todo }) {
   const [todoDesc, setTodoDesc] = useState(todo.description);
   const [editError, setEditError] = useState("");
 
-  useEffect(() => {
-    setTodoTitle(todo.title);
-    setTodoDesc(todo.description);
-  }, [todo.title, todo.description]);
+
 
   const saveTodo = async () => {
     const title = todoTitle.trim();
