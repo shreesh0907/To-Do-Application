@@ -7,7 +7,6 @@ A full-stack task management application built with the MERN stack. The project 
 - Create and view tasks
 - Update task details and completion status
 - Delete tasks
-- Search and filter tasks (where supported by the current UI)
 - Separate frontend and backend applications
 
 ## Tech stack
