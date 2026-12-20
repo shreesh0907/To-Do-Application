@@ -78,18 +78,23 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const fetchTodos = async () => {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/todos`, { signal: controller.signal });
-        const json = await readApiResponse(response);
-        setTodos(Array.isArray(json.data) ? json.data : []);
-      } catch (requestError) {
-        if (requestError.name !== "AbortError") setError(requestError.message);
-      } finally {
+
+    fetch(`${API_BASE_URL}/api/todos`, { signal: controller.signal })
+      .then(readApiResponse)
+      .then((json) => {
+        if (!controller.signal.aborted) {
+          setTodos(Array.isArray(json.data) ? json.data : []);
+        }
+      })
+      .catch((requestError) => {
+        if (!controller.signal.aborted && requestError.name !== "AbortError") {
+          setError(requestError.message);
+        }
+      })
+      .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);
-      }
-    };
-    fetchTodos();
+      });
+
     return () => controller.abort();
   }, []);
 
